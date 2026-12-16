@@ -24,14 +24,9 @@ public class DoomUI : MonoBehaviour
         canvas.worldCamera = Camera.main;
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
     public void StartExperience()
     {
-        Debug.Log("test");
+        Debug.Log("Ohio button pressed");
+        GameState.instance.EnterExperience("Doom");
     }
 }
