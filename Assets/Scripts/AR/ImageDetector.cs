@@ -29,7 +29,7 @@ public class ImageDetectoor : MonoBehaviour
             switch (image.referenceImage.name)
             {
                 case "Doom":
-                    GameObject prefab = Resources.Load<GameObject>("Prefabs/DoomHologram");
+                    GameObject prefab = Resources.Load<GameObject>("Prefabs/Doom/DoomHologram");
                     hologram = Instantiate(prefab, image.transform.position, Quaternion.Euler(0, -90, 0));
                     break;
             }

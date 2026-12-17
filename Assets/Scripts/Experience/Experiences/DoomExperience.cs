@@ -26,8 +26,9 @@ public class DoomExperience : Experience
 
     void Awake()
     {
-        cacodemonPrefab = Resources.Load<GameObject>("Prefabs/Cacodemon");
-        crosshair = Instantiate(Resources.Load<GameObject>("Prefabs/Crosshair"));
+        cacodemonPrefab = Resources.Load<GameObject>("Prefabs/Doom/Cacodemon");
+        crosshair = Instantiate(Resources.Load<GameObject>("Prefabs/Doom/Crosshair"));
+        Instantiate(Resources.Load<GameObject>("Prefabs/Doom/DoomTutorial"));
         shootComponent = Camera.main.AddComponent<Shoot>();
     }
 

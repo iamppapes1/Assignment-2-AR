@@ -1235,6 +1235,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameState
   currentExperience: {fileID: 0}
   exitScreen: {fileID: 784952141}
+  holograms: {fileID: 0}
 --- !u!4 &1712724416
 Transform:
   m_ObjectHideFlags: 0

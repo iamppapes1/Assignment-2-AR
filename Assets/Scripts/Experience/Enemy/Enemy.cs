@@ -42,8 +42,7 @@ public class Enemy : MonoBehaviour, Damagable, EnemyMove
 
     public virtual void Die()
     {
-        //TODO little scoring and death effect
-        //Destroy(gameObject);
+        
     }
 
     public virtual void Move()
