@@ -23,7 +23,7 @@ public class Alive : State
     public override void FixedUpdate()
     {
         base.FixedUpdate();
-        enemy.Move(enemy.transform.forward, 1);
+        enemy.Move();
 
         Vector3 magnitude = Camera.main.transform.position - enemy.transform.position;
         float distanceFromPlayer = magnitude.magnitude;
@@ -43,7 +43,13 @@ public class Attacking : State
     {
         base.FixedUpdate();
 
-        
+        Vector3 magnitude = Camera.main.transform.position - enemy.transform.position;
+        float distanceFromPlayer = magnitude.magnitude;
+
+        if (distanceFromPlayer > 2)
+        {
+            enemy.stateMachine.ChangeState(enemy.aliveState);
+        }
     }
 }
 

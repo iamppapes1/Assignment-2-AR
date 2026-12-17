@@ -1,18 +1,27 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public class DoomExperience : Experience
 {
-    private GameObject currentSpawned;
+    public List<GameObject> currentlySpawned = new List<GameObject>();
     private GameObject cacodemonPrefab;
     private GameObject crosshair;
     private Shoot shootComponent;
+    private Coroutine coroutine;
     
     public IEnumerator StartSpawning()
-    {
-        yield return new WaitForSeconds(1);
+    {   
+        WaitForSeconds wait = new WaitForSeconds(1);
+        while (true)
+        {
+            if (currentlySpawned.Count < 3) Spawn();
+            yield return wait;
+        }
+        
     }
 
     void Awake()
@@ -25,20 +34,27 @@ public class DoomExperience : Experience
     void Spawn()
     {
         float randomAngle = UnityEngine.Random.Range(0, 360);
-        Vector3 Pos = new Vector3(math.sin(randomAngle), math.cos(randomAngle), 0);
-        currentSpawned = Instantiate(cacodemonPrefab);
+        Vector3 Pos = new Vector3(math.sin(randomAngle), 0, math.cos(randomAngle)) * 10;
+        GameObject newCacodemon = Instantiate(cacodemonPrefab, Pos, quaternion.identity);
+        newCacodemon.GetComponent<Cacodemon>().Init(this);
+        currentlySpawned.Add(newCacodemon);
     }
 
     public override void StartExperience()
     {
         base.StartExperience();
-        Spawn();
+        coroutine = StartCoroutine(StartSpawning());
     }
 
     public override void EndExperience()
     {
         base.EndExperience();
-        Destroy(currentSpawned);
+        StopCoroutine(coroutine);
+        foreach (GameObject obj in currentlySpawned)
+        {
+            Destroy(obj);
+        }
+        currentlySpawned.Clear();
         Destroy(crosshair);
         Destroy(shootComponent);
     }

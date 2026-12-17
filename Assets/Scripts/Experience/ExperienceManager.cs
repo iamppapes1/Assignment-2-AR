@@ -1,10 +1,11 @@
 using UnityEngine;
 
-public class GameState : MonoBehaviour
+public class ExperienceManager : MonoBehaviour
 {
-    public static GameState instance;
+    public static ExperienceManager instance;
     public Experience currentExperience;
     [field: SerializeField] public GameObject exitScreen;
+    [field: SerializeField] public GameObject holograms;
 
     void Awake()
     {
@@ -22,7 +23,11 @@ public class GameState : MonoBehaviour
     {
         if (exitScreen == null)
         {
-            Debug.LogWarning("Please instantiate an exit screen");
+            exitScreen = GameObject.Find("ExitExperience");
+        }
+        if (holograms == null)
+        {
+            holograms = GameObject.Find("Holograms");
         }
     }
 
@@ -33,6 +38,21 @@ public class GameState : MonoBehaviour
         if (exitScreen)
         {
             exitScreen.SetActive(true);
+        }
+        else
+        {
+            Debug.LogWarning("Exit screen couldn't be found, please initialize it or check its name");
+            return;
+        }
+
+        if (holograms)
+        {
+            holograms.SetActive(false);
+        }
+        else
+        {
+            Debug.LogWarning("Holograms couldn't be found, please initialize it or check its name");
+            return;
         }
 
         switch (experience)
@@ -49,5 +69,7 @@ public class GameState : MonoBehaviour
         currentExperience.EndExperience();
         Destroy(currentExperience);
         currentExperience = null;
+        exitScreen.SetActive(false);
+        holograms.SetActive(true);
     }
 }

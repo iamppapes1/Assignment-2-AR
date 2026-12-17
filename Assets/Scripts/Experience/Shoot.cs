@@ -7,7 +7,7 @@ public class Shoot : MonoBehaviour
     public float lastShot = 0;
     void Update()
     {
-        if (!Mouse.current.leftButton.isPressed) return;
+        if (!Mouse.current.leftButton.wasPressedThisFrame) return;
         if (Time.time - lastShot >= cooldown)
             {
                 lastShot = Time.time;

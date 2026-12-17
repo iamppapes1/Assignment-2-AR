@@ -26,7 +26,6 @@ public class DoomUI : MonoBehaviour
 
     public void StartExperience()
     {
-        Debug.Log("Ohio button pressed");
-        GameState.instance.EnterExperience("Doom");
+        ExperienceManager.instance.EnterExperience("Doom");
     }
 }

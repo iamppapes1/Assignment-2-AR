@@ -40,14 +40,14 @@ public class Enemy : MonoBehaviour, Damagable, EnemyMove
         }
     }
 
-    public void Die()
+    public virtual void Die()
     {
         //TODO little scoring and death effect
-        Destroy(gameObject);
+        //Destroy(gameObject);
     }
 
-    public void Move(Vector3 direction, float force)
+    public virtual void Move()
     {
-        transform.position += direction * (Time.fixedDeltaTime * force);
+        
     }
 }
